@@ -1,0 +1,71 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Teacher Login | AttendEase</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <script src="../js/main.js" defer></script>
+</head>
+
+<body>
+
+    <div class="auth-container">
+
+        <div class="auth-card">
+
+            <h2>Teacher Login</h2>
+
+            <p>Login to manage your student attendance.</p>
+
+            <form id="teacherLoginForm">
+
+                <div class="form-group">
+                    <label for="teacherName">Teacher Name</label>
+
+                    <input
+                        type="text"
+                        id="teacherName"
+                        placeholder="Enter your name"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="teacherPassword">Password</label>
+
+                    <input
+                        type="password"
+                        id="teacherPassword"
+                        placeholder="Enter your password"
+                        required
+                    >
+                </div>
+
+                <button type="submit" class="auth-btn">
+                    Login
+                </button>
+
+                <p id="teacherMessage"></p>
+
+            </form>
+
+            <p class="auth-link">
+                Don't have an account?
+                <a href="teacher_register.html">Register</a>
+            </p>
+
+            <p class="auth-link">
+                <a href="../index.html">Back to Home</a>
+            </p>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

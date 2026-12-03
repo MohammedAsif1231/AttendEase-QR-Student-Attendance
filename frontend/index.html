@@ -1,0 +1,210 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QR Attendance System</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="home-nav">
+        <a href="index.html" class="home-logo">
+            <span class="logo-icon">QR</span>
+            <span>Attend<span class="logo-highlight">Ease</span></span>
+        </a>
+
+        <div class="nav-links">
+            <a href="#home">Home</a>
+            <a href="#features">Features</a>
+            <a href="#portals">Login</a>
+        </div>
+
+        <a href="#portals" class="nav-button">Get Started</a>
+    </nav>
+
+    <!-- Hero Section -->
+    <main>
+        <section class="home-hero" id="home">
+
+            <div class="hero-content">
+                <span class="hero-tag">SMART • SIMPLE • DIGITAL</span>
+
+                <h1>
+                    Attendance Made
+                    <span>Simple & Smart.</span>
+                </h1>
+
+                <p>
+                    Say goodbye to manual attendance.
+                    Scan a QR code, mark your presence and
+                    manage classroom attendance easily.
+                </p>
+
+                <div class="hero-actions">
+                    <a href="#portals" class="primary-button">
+                        Get Started <span>→</span>
+                    </a>
+                    <a href="#features" class="text-button">
+                        Explore Features
+                    </a>
+                </div>
+
+                <div class="hero-trust">
+                    <span class="trust-check">✓</span>
+                    Fast QR scanning
+                    <span class="trust-check">✓</span>
+                    Easy attendance tracking
+                </div>
+            </div>
+
+            <!-- Dashboard Preview -->
+            <div class="hero-visual">
+                <div class="preview-card">
+
+                    <div class="preview-top">
+                        <div>
+                            <span class="preview-label">ATTENDANCE OVERVIEW</span>
+                            <h3>Classroom Dashboard</h3>
+                        </div>
+                        <span class="live-status">● Live</span>
+                    </div>
+
+                    <div class="preview-stats">
+                        <div class="preview-stat">
+                            <span>Total Students</span>
+                            <strong>120</strong>
+                        </div>
+                        <div class="preview-stat">
+                            <span>Present Today</span>
+                            <strong class="present-number">96</strong>
+                        </div>
+                    </div>
+
+                    <div class="qr-preview-area">
+                        <div class="qr-visual">
+                            <div class="qr-pattern"></div>
+                            <span>QR</span>
+                        </div>
+                        <div class="qr-caption">
+                            <strong>Scan to mark attendance</strong>
+                            <span>Quick • Secure • Easy</span>
+                        </div>
+                    </div>
+
+                    <div class="preview-bottom">
+                        <span>Today's Attendance</span>
+                        <strong>80%</strong>
+                    </div>
+
+                    <div class="progress-track">
+                        <div class="progress-fill"></div>
+                    </div>
+
+                </div>
+
+                <div class="floating-note">
+                    <span class="note-icon">✓</span>
+                    <div>
+                        <strong>Attendance simplified</strong>
+                        <small>One scan is all it takes</small>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- Features -->
+        <section class="features-section" id="features">
+            <div class="section-heading">
+                <span>WHY CHOOSE US</span>
+                <h2>Smarter Attendance Management</h2>
+                <p>Everything you need to manage attendance in one place.</p>
+            </div>
+
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <div class="feature-icon blue-icon">▦</div>
+                    <h3>QR Code Scanning</h3>
+                    <p>Students can mark their attendance by scanning a QR code.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon purple-icon">◷</div>
+                    <h3>Quick & Easy</h3>
+                    <p>Save time with a simple digital attendance process.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon green-icon">▤</div>
+                    <h3>Attendance Records</h3>
+                    <p>View and manage attendance records in one place.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Student and Teacher Portals -->
+        <section class="portals-section" id="portals">
+            <div class="section-heading">
+                <span>GET STARTED</span>
+                <h2>Choose Your Portal</h2>
+                <p>Continue as a student or teacher.</p>
+            </div>
+
+            <div class="portal-grid">
+
+                <div class="portal-card student-portal">
+                    <div class="portal-icon">🎓</div>
+                    <span class="portal-label">STUDENT PORTAL</span>
+                    <h3>Welcome, Student!</h3>
+                    <p>
+                        Scan classroom QR codes and check
+                        your personal attendance records.
+                    </p>
+
+                    <a href="accounts/student_register.html"
+                       class="portal-primary">
+                        Create Student Account →
+                    </a>
+
+                    <a href="accounts/student_login.html"
+                       class="portal-secondary">
+                        Already registered? Login
+                    </a>
+                </div>
+
+                <div class="portal-card teacher-portal">
+                    <div class="portal-icon">👨‍🏫</div>
+                    <span class="portal-label">TEACHER PORTAL</span>
+                    <h3>Welcome, Teacher!</h3>
+                    <p>
+                        Generate attendance QR codes and
+                        manage your students' attendance.
+                    </p>
+
+                    <a href="accounts/teacher_register.html"
+                       class="portal-primary">
+                        Create Teacher Account →
+                    </a>
+
+                    <a href="accounts/teacher_login.html"
+                       class="portal-secondary">
+                        Already registered? Login
+                    </a>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="home-footer">
+        <a href="index.html" class="footer-logo">AttendEase</a>
+        <p>Smart attendance. Simple experience.</p>
+        <span>© 2026 QR Student Attendance System</span>
+    </footer>
+
+</body>
+</html>

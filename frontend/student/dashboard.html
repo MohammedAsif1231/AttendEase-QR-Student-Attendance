@@ -1,0 +1,247 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+    <nav class="student-navbar">
+        <h2>QR <span>Attendance</span></h2>
+        <a href="#" id="logoutBtn">Logout</a>
+    </nav>
+
+    <main class="student-dashboard">
+
+        <section class="student-welcome">
+            <div>
+                <span class="dashboard-tag">STUDENT PORTAL</span>
+
+                <h1>Welcome, <span id="studentName">Student</span>!</h1>
+
+                <p>Manage your attendance and keep track of your classes.</p>
+
+                <p><strong>Roll Number:</strong> <span id="studentRoll">-</span></p>
+                <p><strong>Course:</strong> <span id="studentCourse">-</span></p>
+            </div>
+
+            <div class="welcome-icon">🎓</div>
+        </section>
+
+        <section class="student-summary">
+
+            <div class="summary-card">
+                <span class="summary-icon">📚</span>
+                <p>Total Classes</p>
+                <h2 id="totalClasses">0</h2>
+            </div>
+
+            <div class="summary-card">
+                <span class="summary-icon">✓</span>
+                <p>Present Classes</p>
+                <h2 class="green-text" id="presentClasses">0</h2>
+            </div>
+
+            <div class="summary-card">
+                <span class="summary-icon">✕</span>
+                <p>Absent Classes</p>
+                <h2 class="red-text" id="absentClasses">0</h2>
+            </div>
+
+            <div class="summary-card">
+                <span class="summary-icon">📊</span>
+                <p>Attendance</p>
+                <h2 id="attendancePercentage">0%</h2>
+            </div>
+
+        </section>
+
+        <section class="student-actions">
+
+            <h2>Quick Actions</h2>
+            <p>Choose what you want to do.</p>
+
+            <div class="student-action-grid">
+
+                <div class="student-action-card">
+                    <div class="action-icon">▦</div>
+                    <h3>Scan QR Code</h3>
+                    <p>Scan your teacher's QR code to mark attendance.</p>
+                    <a href="scan_qr.html">Scan QR Now →</a>
+                </div>
+
+                <div class="student-action-card">
+                    <div class="action-icon purple-action">▤</div>
+                    <h3>My Attendance</h3>
+                    <p>Check your previous attendance records.</p>
+                    <a href="my_attendance.html">View Attendance →</a>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer class="student-footer">
+        QR Student Attendance System
+    </footer>
+
+    <script>
+
+        const API_URL = "http://127.0.0.1:8000/api/accounts/";
+        const ATTENDANCE_API = "http://127.0.0.1:8000/api/attendance/";
+
+        // Get CSRF Token
+
+        async function getCSRFToken() {
+
+            const response = await fetch(API_URL + "csrf/", {
+                method: "GET",
+                credentials: "include"
+            });
+
+            if (!response.ok) {
+                throw new Error("Unable to get CSRF token.");
+            }
+
+            const data = await response.json();
+
+            return data.csrfToken;
+
+        }
+
+
+        // Logout functionality
+
+        document.getElementById("logoutBtn").addEventListener(
+            "click",
+            async function(event) {
+
+                event.preventDefault();
+
+                try {
+
+                    const csrfToken = await getCSRFToken();
+
+                    const response = await fetch(
+                        API_URL + "student/logout/",
+                        {
+                            method: "POST",
+                            credentials: "include",
+                            headers: {
+                                "X-CSRFToken": csrfToken
+                            }
+                        }
+                    );
+
+                    const result = await response.json();
+
+                    if (response.ok && result.success) {
+
+                        localStorage.removeItem("loggedInStudent");
+
+                        window.location.replace(
+                            "../accounts/student_login.html"
+                        );
+
+                    } else {
+
+                        throw new Error(
+                            result.message || "Logout failed."
+                        );
+
+                    }
+
+                } catch (error) {
+
+                    console.error(error);
+                    alert("Logout failed. Please try again.");
+
+                }
+
+            }
+        );
+
+
+        // Check student session and load dashboard
+
+        async function loadStudentDashboard() {
+
+            try {
+
+                const response = await fetch(
+                    ATTENDANCE_API + "student-dashboard/",
+                    {
+                        method: "GET",
+                        credentials: "include"
+                    }
+                );
+
+                const data = await response.json();
+
+                if (response.status === 401) {
+
+                    localStorage.removeItem("loggedInStudent");
+
+                    window.location.replace(
+                        "../accounts/student_login.html"
+                    );
+
+                    return;
+
+                }
+
+                if (!response.ok || !data.success) {
+
+                    throw new Error(
+                        data.message || "Unable to load dashboard."
+                    );
+
+                }
+
+                // Student information
+
+                document.getElementById("studentName").textContent =
+                    data.student.name;
+
+                document.getElementById("studentRoll").textContent =
+                    data.student.roll;
+
+                document.getElementById("studentCourse").textContent =
+                    data.student.course;
+
+
+                // Attendance statistics
+
+                document.getElementById("totalClasses").textContent =
+                    data.total_classes;
+
+                document.getElementById("presentClasses").textContent =
+                    data.present_classes;
+
+                document.getElementById("absentClasses").textContent =
+                    data.absent_classes;
+
+                document.getElementById("attendancePercentage").textContent =
+                    data.attendance_percentage + "%";
+
+            } catch (error) {
+
+                console.error("Dashboard Error:", error);
+
+                alert("Unable to connect to backend. Please try again.");
+
+            }
+
+        }
+
+        loadStudentDashboard();
+
+    </script>
+
+</body>
+</html>

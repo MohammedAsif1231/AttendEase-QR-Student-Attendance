@@ -1,0 +1,263 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Attendance | AttendEase</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body>
+
+    <div class="dashboard-container attendance-page">
+
+        <header class="attendance-header">
+
+            <div>
+                <h1>Student Attendance</h1>
+                <p>View student attendance records.</p>
+            </div>
+
+            <a href="dashboard.html">Back to Dashboard</a>
+
+        </header>
+
+        <div class="attendance-content">
+
+            <h2>View Attendance</h2>
+
+            <p class="attendance-description">
+                Search student attendance by name, roll number or date.
+            </p>
+
+            <div class="attendance-filter">
+
+                <input
+                    type="date"
+                    id="attendanceDate"
+                >
+
+                <input
+                    type="text"
+                    id="searchStudent"
+                    placeholder="Search Student Name or Roll Number"
+                >
+
+                <button type="button" id="searchBtn">
+                    Search
+                </button>
+
+                <button type="button" class="reset-btn" id="resetBtn">
+                    Reset
+                </button>
+
+            </div>
+
+            <p id="loadingMessage">Loading attendance records...</p>
+
+            <div class="attendance-table-wrapper">
+
+                <table class="attendance-table">
+
+                    <thead>
+                        <tr>
+                            <th>Roll Number</th>
+                            <th>Student Name</th>
+                            <th>Class / Section</th>
+                            <th>Date</th>
+                            <th>Time</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="attendanceData"></tbody>
+
+                </table>
+
+                <p id="noAttendance" style="display:none;">
+                    No attendance records found.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <script>
+
+        const API_URL =
+            "http://127.0.0.1:8000/api/attendance/teacher-attendance/";
+
+        const attendanceData =
+            document.getElementById("attendanceData");
+
+        const loadingMessage =
+            document.getElementById("loadingMessage");
+
+        const noAttendance =
+            document.getElementById("noAttendance");
+
+        // Load attendance records
+
+        async function loadAttendance() {
+
+            loadingMessage.style.display = "block";
+            loadingMessage.textContent = "Loading attendance records...";
+
+            attendanceData.innerHTML = "";
+            noAttendance.style.display = "none";
+
+            const searchValue =
+                document.getElementById("searchStudent").value.trim();
+
+            const selectedDate =
+                document.getElementById("attendanceDate").value;
+
+            const params = new URLSearchParams();
+
+            if (searchValue) {
+                params.append("search", searchValue);
+            }
+
+            if (selectedDate) {
+                params.append("date", selectedDate);
+            }
+
+            try {
+
+                const response = await fetch(
+                    API_URL + "?" + params.toString(),
+                    {
+                        method: "GET",
+                        credentials: "include"
+                    }
+                );
+
+                const data = await response.json();
+
+                if (response.status === 401) {
+
+                    window.location.href =
+                        "../accounts/teacher_login.html";
+
+                    return;
+
+                }
+
+                if (!response.ok || !data.success) {
+
+                    throw new Error(
+                        data.message || "Unable to load attendance."
+                    );
+
+                }
+
+                displayAttendance(data.attendance);
+
+                loadingMessage.style.display = "none";
+
+            } catch (error) {
+
+                console.error("Attendance Error:", error);
+
+                loadingMessage.textContent =
+                    "Unable to connect to backend. Please try again.";
+
+            }
+
+        }
+
+        // Display records in table
+
+        function displayAttendance(records) {
+
+            attendanceData.innerHTML = "";
+
+            if (!records || records.length === 0) {
+
+                noAttendance.style.display = "block";
+                return;
+
+            }
+
+            noAttendance.style.display = "none";
+
+            records.forEach(function(record) {
+
+                const row = document.createElement("tr");
+
+                const values = [
+                    record.roll_number,
+                    record.student_name,
+                    record.class_section,
+                    record.date,
+                    record.time
+                ];
+
+                values.forEach(function(value) {
+
+                    const cell = document.createElement("td");
+
+                    cell.textContent = value;
+
+                    row.appendChild(cell);
+
+                });
+
+                const statusCell = document.createElement("td");
+
+                const statusSpan = document.createElement("span");
+
+                statusSpan.className = "status-present";
+                statusSpan.textContent = record.status;
+
+                statusCell.appendChild(statusSpan);
+
+                row.appendChild(statusCell);
+
+                attendanceData.appendChild(row);
+
+            });
+
+        }
+
+        // Search button
+
+        document.getElementById("searchBtn")
+            .addEventListener("click", loadAttendance);
+
+        // Reset button
+
+        document.getElementById("resetBtn")
+            .addEventListener("click", function() {
+
+                document.getElementById("searchStudent").value = "";
+                document.getElementById("attendanceDate").value = "";
+
+                loadAttendance();
+
+            });
+
+        // Enter key search
+
+        document.getElementById("searchStudent")
+            .addEventListener("keydown", function(event) {
+
+                if (event.key === "Enter") {
+                    loadAttendance();
+                }
+
+            });
+
+        // Load records when page opens
+
+        loadAttendance();
+
+    </script>
+
+</body>
+</html>

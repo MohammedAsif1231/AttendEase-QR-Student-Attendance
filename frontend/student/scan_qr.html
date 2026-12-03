@@ -1,0 +1,88 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Scan QR Code | AttendEase</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+
+    <script src="https://unpkg.com/html5-qrcode"></script>
+</head>
+
+<body>
+
+    <header class="student-scan-header">
+
+        <div class="logo">AttendEase</div>
+
+        <nav>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="my_attendance.html">My Attendance</a>
+            <a href="#" id="logoutBtn">Logout</a>
+        </nav>
+
+    </header>
+
+    <section class="student-scan-section">
+
+        <div class="student-scan-card">
+
+            <h2>Scan QR Code</h2>
+
+            <p>
+                Scan your teacher's QR code to mark your attendance.
+            </p>
+
+            <div class="scanner-container">
+                <div id="reader"></div>
+            </div>
+
+            <p id="scanMessage">
+                Allow camera access to start scanning.
+            </p>
+
+            <a href="dashboard.html" class="scan-back-btn">
+                Back to Dashboard
+            </a>
+
+        </div>
+
+    </section>
+
+    <script>
+
+        // Basic page check
+        const student = JSON.parse(
+            localStorage.getItem("loggedInStudent") || "null"
+        );
+
+        if (!student) {
+            window.location.replace("../accounts/student_login.html");
+        }
+
+        // Frontend logout
+        document.getElementById("logoutBtn").addEventListener(
+            "click",
+            function(event) {
+
+                event.preventDefault();
+
+                localStorage.removeItem("loggedInStudent");
+
+                window.location.replace(
+                    "../accounts/student_login.html"
+                );
+
+            }
+        );
+
+    </script>
+
+    <script src="../js/scanner.js"></script>
+
+</body>
+</html>

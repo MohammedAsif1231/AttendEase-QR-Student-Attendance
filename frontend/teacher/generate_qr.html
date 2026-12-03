@@ -1,0 +1,217 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Generate QR Code | AttendEase</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</head>
+
+<body>
+
+    <div class="auth-container">
+
+        <div class="auth-box">
+
+            <h2>Generate Attendance QR</h2>
+
+            <form id="qrForm">
+
+                <input
+                    type="text"
+                    id="className"
+                    placeholder="Class / Section"
+                    required
+                >
+
+                <label for="validity">QR Validity:</label>
+
+                <select id="validity" required>
+                    <option value="">Select Validity</option>
+                    <option value="1">1 Minute</option>
+                    <option value="2">2 Minutes</option>
+                    <option value="3">3 Minutes</option>
+                    <option value="4">4 Minutes</option>
+                    <option value="5">5 Minutes</option>
+                    <option value="6">6 Minutes</option>
+                    <option value="7">7 Minutes</option>
+                    <option value="8">8 Minutes</option>
+                    <option value="9">9 Minutes</option>
+                    <option value="10">10 Minutes</option>
+                </select>
+
+                <button type="submit" id="generateBtn">
+                    Generate QR
+                </button>
+
+            </form>
+
+            <p id="qrMessage"></p>
+
+            <div id="qrResult" style="display: none;">
+
+                <h3>Session Details</h3>
+
+                <p id="showClass"></p>
+                <p id="showValidity"></p>
+                <p id="showExpiry"></p>
+
+                <div id="qrcode"></div>
+
+                <p>Scan this QR code to mark attendance.</p>
+
+            </div>
+
+            <p>
+                <a href="dashboard.html">Back to Dashboard</a>
+            </p>
+
+        </div>
+
+    </div>
+
+    <script>
+
+        const API_URL = "http://127.0.0.1:8000/api/";
+
+        const qrForm = document.getElementById("qrForm");
+        const qrMessage = document.getElementById("qrMessage");
+        const qrResult = document.getElementById("qrResult");
+
+
+        async function getCSRFToken() {
+
+            const response = await fetch(
+                API_URL + "accounts/csrf/",
+                {
+                    method: "GET",
+                    credentials: "include"
+                }
+            );
+
+            if (!response.ok) {
+                throw new Error("Unable to get CSRF token.");
+            }
+
+            const data = await response.json();
+
+            return data.csrfToken;
+        }
+
+
+        qrForm.addEventListener("submit", async function(event) {
+
+            event.preventDefault();
+
+            const className =
+                document.getElementById("className").value.trim();
+
+            const validity =
+                document.getElementById("validity").value;
+
+            const generateBtn =
+                document.getElementById("generateBtn");
+
+            if (!className || !validity) {
+                qrMessage.style.color = "red";
+                qrMessage.innerText = "Please fill all fields.";
+                return;
+            }
+
+            const formData = new FormData();
+
+            formData.append("class_section", className);
+            formData.append("validity", validity);
+
+            try {
+
+                generateBtn.disabled = true;
+                generateBtn.innerText = "Generating...";
+                qrMessage.innerText = "";
+
+                const csrfToken = await getCSRFToken();
+
+                const response = await fetch(
+                    API_URL + "attendance/generate-qr/",
+                    {
+                        method: "POST",
+                        credentials: "include",
+                        headers: {
+                            "X-CSRFToken": csrfToken
+                        },
+                        body: formData
+                    }
+                );
+
+                const result = await response.json();
+
+                if (!response.ok || !result.success) {
+
+                    if (response.status === 401) {
+                        window.location.href =
+                            "../accounts/teacher_login.html";
+                        return;
+                    }
+
+                    throw new Error(
+                        result.message || "QR generation failed."
+                    );
+
+                }
+
+                document.getElementById("showClass").innerText =
+                    "Class: " + result.class_section;
+
+                document.getElementById("showValidity").innerText =
+                    "Validity: " + result.validity + " Minutes";
+
+                document.getElementById("showExpiry").innerText =
+                    "Expires At: " +
+                    new Date(result.expires_at).toLocaleTimeString();
+
+                const qrContainer =
+                    document.getElementById("qrcode");
+
+                qrContainer.innerHTML = "";
+
+                new QRCode(qrContainer, {
+                    text: result.token,
+                    width: 200,
+                    height: 200
+                });
+
+                qrResult.style.display = "block";
+
+                qrMessage.style.color = "green";
+                qrMessage.innerText =
+                    "QR Code generated and saved successfully!";
+
+                document.getElementById("className").value = "";
+                document.getElementById("validity").value = "";
+
+            } catch (error) {
+
+                qrMessage.style.color = "red";
+                qrMessage.innerText = error.message;
+
+                console.error(error);
+
+            } finally {
+
+                generateBtn.disabled = false;
+                generateBtn.innerText = "Generate QR";
+
+            }
+
+        });
+
+    </script>
+
+</body>
+</html>

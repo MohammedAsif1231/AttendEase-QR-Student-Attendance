@@ -1,0 +1,287 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Teacher Dashboard | AttendEase</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body>
+
+    <nav class="student-navbar">
+        <h2>QR <span>Attendance</span></h2>
+        <a href="#" id="logoutBtn">Logout</a>
+    </nav>
+
+    <main class="teacher-dashboard">
+
+        <section class="teacher-welcome">
+            <div>
+                <span class="dashboard-tag">TEACHER PORTAL</span>
+
+                <h1>
+                    Welcome, <span id="teacherName">Teacher</span>!
+                </h1>
+
+                <p>Manage your classroom attendance from one place.</p>
+            </div>
+
+            <div class="teacher-welcome-icon">👨‍🏫</div>
+        </section>
+
+        <p id="dashboardMessage"></p>
+
+        <section class="teacher-stats">
+
+            <div class="teacher-stat-card">
+                <span>👨‍🎓</span>
+                <p>Students Attended</p>
+                <h2 id="studentsAttended">0</h2>
+            </div>
+
+            <div class="teacher-stat-card">
+                <span>✓</span>
+                <p>Present Today</p>
+                <h2 class="green-text" id="presentToday">0</h2>
+            </div>
+
+            <div class="teacher-stat-card">
+                <span>▦</span>
+                <p>Total QR Sessions</p>
+                <h2 id="totalQrSessions">0</h2>
+            </div>
+
+        </section>
+
+        <section class="teacher-management">
+
+            <h2>Manage Attendance</h2>
+            <p>Choose an action to continue.</p>
+
+            <div class="teacher-action-grid">
+
+                <div class="teacher-action-card">
+                    <div class="teacher-action-icon">▦</div>
+
+                    <h3>Generate QR Code</h3>
+
+                    <p>
+                        Create a QR code for your class so students can mark attendance.
+                    </p>
+
+                    <a href="generate_qr.html">Generate QR Code →</a>
+                </div>
+
+                <div class="teacher-action-card">
+                    <div class="teacher-action-icon purple-action">▤</div>
+
+                    <h3>Student Attendance</h3>
+
+                    <p>
+                        View student-wise attendance records and attendance status.
+                    </p>
+
+                    <a href="attendance_list.html">View Attendance →</a>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer class="student-footer">
+        QR Student Attendance System
+    </footer>
+
+    <script>
+
+        const API_URL = "http://127.0.0.1:8000/api/accounts/";
+        const ATTENDANCE_API =
+            "http://127.0.0.1:8000/api/attendance/";
+
+        async function getCSRFToken() {
+
+            const response = await fetch(API_URL + "csrf/", {
+                method: "GET",
+                credentials: "include"
+            });
+
+            if (!response.ok) {
+                throw new Error("Unable to get CSRF token.");
+            }
+
+            const data = await response.json();
+
+            return data.csrfToken;
+        }
+
+
+        // Check teacher login and load dashboard
+
+        async function loadTeacherDashboard() {
+
+            try {
+
+                const response = await fetch(
+                    API_URL + "teacher/me/",
+                    {
+                        method: "GET",
+                        credentials: "include"
+                    }
+                );
+
+                const result = await response.json();
+
+                if (response.status === 401) {
+
+                    window.location.replace(
+                        "../accounts/teacher_login.html"
+                    );
+
+                    return;
+                }
+
+                if (!response.ok || !result.success) {
+                    throw new Error(
+                        result.message || "Unable to load teacher."
+                    );
+                }
+
+                document.getElementById("teacherName").textContent =
+                    result.teacher.name;
+
+                await loadTeacherStats();
+
+            } catch (error) {
+
+                document.getElementById("dashboardMessage").textContent =
+                    "Unable to connect to the backend. Please try again.";
+
+                console.error(error);
+
+            }
+
+        }
+
+
+        // Load teacher statistics
+
+        async function loadTeacherStats() {
+
+            try {
+
+                const response = await fetch(
+                    ATTENDANCE_API + "teacher-dashboard-stats/",
+                    {
+                        method: "GET",
+                        credentials: "include"
+                    }
+                );
+
+                const result = await response.json();
+
+                if (response.status === 401) {
+
+                    window.location.replace(
+                        "../accounts/teacher_login.html"
+                    );
+
+                    return;
+                }
+
+                if (!response.ok || !result.success) {
+                    throw new Error(
+                        result.message || "Unable to load statistics."
+                    );
+                }
+
+                document.getElementById("studentsAttended").textContent =
+                    result.stats.students_attended;
+
+                document.getElementById("presentToday").textContent =
+                    result.stats.present_today;
+
+                document.getElementById("totalQrSessions").textContent =
+                    result.stats.total_qr_sessions;
+
+            } catch (error) {
+
+                document.getElementById("dashboardMessage").textContent =
+                    "Unable to load attendance statistics.";
+
+                console.error(error);
+
+            }
+
+        }
+
+
+        // Teacher logout
+
+        document.getElementById("logoutBtn").addEventListener(
+            "click",
+            async function(event) {
+
+                event.preventDefault();
+
+                try {
+
+                    const csrfToken = await getCSRFToken();
+
+                    const response = await fetch(
+                        API_URL + "teacher/logout/",
+                        {
+                            method: "POST",
+                            credentials: "include",
+                            headers: {
+                                "X-CSRFToken": csrfToken
+                            }
+                        }
+                    );
+
+                    const result = await response.json();
+
+                    if (response.ok && result.success) {
+
+                        localStorage.removeItem("loggedInTeacher");
+
+                        window.location.replace(
+                            "../accounts/teacher_login.html"
+                        );
+
+                    } else {
+
+                        throw new Error(
+                            result.message || "Logout failed."
+                        );
+
+                    }
+
+                } catch (error) {
+
+                    console.error(error);
+
+                    document.getElementById("dashboardMessage").textContent =
+                        "Logout failed. Please try again.";
+
+                }
+
+            }
+        );
+
+
+        // Start dashboard
+
+        loadTeacherDashboard();
+
+    </script>
+
+</body>
+
+</html>

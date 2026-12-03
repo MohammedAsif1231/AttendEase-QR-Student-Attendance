@@ -1,0 +1,219 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Attendance | AttendEase</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body>
+
+    <header class="my-attendance-header">
+
+        <div class="logo">AttendEase</div>
+
+        <nav>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="scan_qr.html">Scan QR</a>
+            <a href="#" id="logoutBtn">Logout</a>
+        </nav>
+
+    </header>
+
+    <section class="my-attendance-section">
+
+        <div class="my-attendance-heading">
+
+            <h2>My Attendance</h2>
+
+            <p>Track your attendance and view your class history.</p>
+
+        </div>
+
+        <div class="attendance-summary">
+
+            <div class="summary-card">
+                <h3>Total Present</h3>
+                <p class="present" id="totalPresent">0</p>
+            </div>
+
+        </div>
+
+        <div class="my-attendance-history">
+
+            <h3>Attendance History</h3>
+
+            <p id="attendanceMessage">Loading attendance...</p>
+
+            <div class="my-attendance-table-wrapper">
+
+                <table class="my-attendance-table">
+
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Class</th>
+                            <th>Time</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="attendanceTableBody">
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <script>
+
+        const API_URL = "http://127.0.0.1:8000/api/";
+
+        const attendanceMessage =
+            document.getElementById("attendanceMessage");
+
+        const attendanceTableBody =
+            document.getElementById("attendanceTableBody");
+
+
+        // Load attendance from Django
+
+        async function loadAttendance() {
+
+            try {
+
+                const response = await fetch(
+                    API_URL + "attendance/my-attendance/",
+                    {
+                        method: "GET",
+                        credentials: "include"
+                    }
+                );
+
+                const result = await response.json();
+
+                if (response.status === 401) {
+
+                    window.location.replace(
+                        "../accounts/student_login.html"
+                    );
+
+                    return;
+                }
+
+                if (!response.ok || !result.success) {
+
+                    throw new Error(
+                        result.message || "Unable to load attendance."
+                    );
+
+                }
+
+                document.getElementById("totalPresent").innerText =
+                    result.total_present;
+
+                attendanceTableBody.innerHTML = "";
+
+                if (result.attendance.length === 0) {
+
+                    attendanceMessage.innerText =
+                        "No attendance records found.";
+
+                    return;
+                }
+
+                attendanceMessage.innerText = "";
+
+                result.attendance.forEach(record => {
+
+                    const row = document.createElement("tr");
+
+                    const dateCell = document.createElement("td");
+                    dateCell.innerText = record.date;
+
+                    const classCell = document.createElement("td");
+                    classCell.innerText = record.class_section;
+
+                    const timeCell = document.createElement("td");
+                    timeCell.innerText = record.marked_at;
+
+                    const statusCell = document.createElement("td");
+
+                    const statusSpan = document.createElement("span");
+                    statusSpan.className = "history-present";
+                    statusSpan.innerText = record.status;
+
+                    statusCell.appendChild(statusSpan);
+
+                    row.append(
+                        dateCell,
+                        classCell,
+                        timeCell,
+                        statusCell
+                    );
+
+                    attendanceTableBody.appendChild(row);
+
+                });
+
+            } catch (error) {
+
+                attendanceMessage.innerText = error.message;
+
+                console.error(error);
+
+            }
+
+        }
+
+
+        // Logout
+
+        document.getElementById("logoutBtn").addEventListener(
+            "click",
+            function(event) {
+
+                event.preventDefault();
+
+                localStorage.removeItem("loggedInStudent");
+
+                window.location.replace(
+                    "../accounts/student_login.html"
+                );
+
+            }
+        );
+
+
+        // Load page
+
+        const student = JSON.parse(
+            localStorage.getItem("loggedInStudent") || "null"
+        );
+
+        if (!student) {
+
+            window.location.replace(
+                "../accounts/student_login.html"
+            );
+
+        } else {
+
+            loadAttendance();
+
+        }
+
+    </script>
+
+</body>
+</html>

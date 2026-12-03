@@ -1,0 +1,1507 @@
+
+/* =========================================
+   1. GLOBAL SETTINGS
+========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    color: #222;
+    background: #f5f7fd;
+}
+
+/* =========================================
+   2. HOME PAGE NAVIGATION
+========================================= */
+
+.home-nav {
+    min-height: 76px;
+    padding: 0 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #fff;
+    border-bottom: 1px solid #e9edfa;
+}
+
+.home-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #172554;
+    text-decoration: none;
+    font-size: 23px;
+    font-weight: 800;
+}
+
+.logo-icon {
+    width: 39px;
+    height: 39px;
+    display: grid;
+    place-items: center;
+    border-radius: 11px;
+    background: #315bea;
+    color: #fff;
+    font-size: 15px;
+}
+
+.logo-highlight {
+    color: #315bea;
+}
+
+.nav-links {
+    display: flex;
+    gap: 35px;
+}
+
+.nav-links a {
+    color: #536078;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.nav-links a:hover {
+    color: #315bea;
+}
+
+.nav-button {
+    padding: 12px 22px;
+    border-radius: 8px;
+    background: #315bea;
+    color: #fff;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* =========================================
+   3. HOME PAGE HERO
+========================================= */
+
+.home-hero {
+    min-height: 570px;
+    padding: 80px 10%;
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    align-items: center;
+    gap: 65px;
+    background:
+        radial-gradient(circle at 85% 20%, #dce5ff 0, transparent 35%),
+        linear-gradient(120deg, #f7f9ff, #edf2ff);
+}
+
+.hero-tag {
+    display: inline-block;
+    margin-bottom: 24px;
+    padding: 9px 15px;
+    border-radius: 30px;
+    background: #e4eaff;
+    color: #315bea;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.hero-content h1 {
+    margin-bottom: 22px;
+    color: #172554;
+    font-size: clamp(38px, 4.5vw, 57px);
+    line-height: 1.15;
+    letter-spacing: -1.8px;
+}
+
+.hero-content h1 span {
+    display: block;
+    color: #315bea;
+}
+
+.hero-content > p {
+    max-width: 490px;
+    color: #65718a;
+    font-size: 16px;
+    line-height: 1.9;
+}
+
+.hero-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 25px;
+    margin-top: 32px;
+}
+
+.primary-button {
+    padding: 15px 23px;
+    border-radius: 8px;
+    background: #315bea;
+    color: #fff;
+    text-decoration: none;
+    font-weight: 700;
+    box-shadow: 0 8px 20px rgba(49, 91, 234, 0.2);
+}
+
+.primary-button span {
+    margin-left: 12px;
+}
+
+.text-button {
+    color: #263b70;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.hero-trust {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin-top: 32px;
+    color: #65718a;
+    font-size: 12px;
+}
+
+.trust-check {
+    color: #16a36a;
+    font-size: 16px;
+    font-weight: 900;
+}
+
+/* =========================================
+   4. HOME PAGE DASHBOARD PREVIEW
+========================================= */
+
+.hero-visual {
+    position: relative;
+    padding: 15px;
+}
+
+.preview-card {
+    padding: 27px;
+    border: 1px solid #edf0fa;
+    border-radius: 18px;
+    background: #fff;
+    box-shadow: 0 25px 65px rgba(37, 59, 115, 0.13);
+}
+
+.preview-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.preview-label {
+    color: #8994aa;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.preview-top h3 {
+    margin-top: 8px;
+    color: #172554;
+    font-size: 19px;
+}
+
+.live-status {
+    padding: 8px 11px;
+    border-radius: 20px;
+    background: #e7f8f0;
+    color: #139b69;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.preview-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-top: 25px;
+}
+
+.preview-stat {
+    padding: 17px;
+    border-radius: 10px;
+    background: #f5f7fc;
+}
+
+.preview-stat span,
+.preview-stat strong {
+    display: block;
+}
+
+.preview-stat span {
+    color: #8994aa;
+    font-size: 11px;
+}
+
+.preview-stat strong {
+    margin-top: 7px;
+    color: #172554;
+    font-size: 27px;
+}
+
+.preview-stat .present-number {
+    color: #16a36a;
+}
+
+.qr-preview-area {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-top: 20px;
+    padding: 18px;
+    border: 1px solid #edf0fa;
+    border-radius: 12px;
+    background: #f8f9ff;
+}
+
+.qr-visual {
+    width: 105px;
+    height: 105px;
+    flex-shrink: 0;
+    position: relative;
+    display: grid;
+    place-items: center;
+    border: 8px solid #fff;
+    border-radius: 7px;
+    background-color: #fff;
+    background-image:
+        repeating-conic-gradient(#172554 0% 25%, white 0% 50%);
+    background-size: 13px 13px;
+    box-shadow: 0 2px 9px #dce2f1;
+}
+
+.qr-visual span {
+    padding: 7px;
+    border-radius: 5px;
+    background: #fff;
+    color: #315bea;
+    font-size: 17px;
+    font-weight: 900;
+}
+
+.qr-caption strong,
+.qr-caption span {
+    display: block;
+}
+
+.qr-caption strong {
+    color: #172554;
+    font-size: 14px;
+}
+
+.qr-caption span {
+    margin-top: 8px;
+    color: #8994aa;
+    font-size: 11px;
+}
+
+.preview-bottom {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 22px;
+    color: #68748a;
+    font-size: 12px;
+}
+
+.preview-bottom strong {
+    color: #172554;
+}
+
+.progress-track {
+    height: 8px;
+    margin-top: 10px;
+    overflow: hidden;
+    border-radius: 10px;
+    background: #e9edfa;
+}
+
+.progress-fill {
+    width: 80%;
+    height: 100%;
+    border-radius: 10px;
+    background: linear-gradient(90deg, #315bea, #7b63ee);
+}
+
+.floating-note {
+    position: absolute;
+    bottom: -20px;
+    left: -12px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 18px;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 10px 30px rgba(37, 59, 115, 0.13);
+}
+
+.note-icon {
+    width: 35px;
+    height: 35px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: #e7f8f0;
+    color: #139b69;
+    font-weight: 900;
+}
+
+.floating-note strong,
+.floating-note small {
+    display: block;
+}
+
+.floating-note strong {
+    color: #172554;
+    font-size: 12px;
+}
+
+.floating-note small {
+    margin-top: 4px;
+    color: #8994aa;
+    font-size: 10px;
+}
+
+/* =========================================
+   5. HOME PAGE FEATURES
+========================================= */
+
+.features-section,
+.portals-section {
+    padding: 85px 9%;
+}
+
+.section-heading {
+    margin-bottom: 45px;
+    text-align: center;
+}
+
+.section-heading > span {
+    color: #315bea;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.section-heading h2 {
+    margin: 13px 0;
+    color: #172554;
+    font-size: 32px;
+}
+
+.section-heading p {
+    color: #7a859a;
+    font-size: 14px;
+}
+
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.feature-card,
+.portal-card {
+    border: 1px solid #edf0f7;
+    border-radius: 13px;
+    background: #fff;
+    transition: 0.25s;
+}
+
+.feature-card {
+    padding: 30px;
+}
+
+.feature-card:hover,
+.portal-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 15px 35px rgba(37, 59, 115, 0.1);
+}
+
+.feature-icon {
+    width: 48px;
+    height: 48px;
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.blue-icon {
+    background: #e8eeff;
+    color: #315bea;
+}
+
+.purple-icon {
+    background: #f0eaff;
+    color: #8559df;
+}
+
+.green-icon {
+    background: #e5f8ef;
+    color: #159b69;
+}
+
+.feature-card h3 {
+    margin: 20px 0 10px;
+    color: #172554;
+    font-size: 17px;
+}
+
+.feature-card p {
+    color: #7a859a;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+/* =========================================
+   6. HOME PAGE STUDENT & TEACHER PORTALS
+========================================= */
+
+.portals-section {
+    background: #f5f7fd;
+}
+
+.portal-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px;
+    max-width: 900px;
+    margin: auto;
+}
+
+.portal-card {
+    padding: 35px;
+}
+
+.portal-icon {
+    margin-bottom: 20px;
+    font-size: 32px;
+}
+
+.portal-label {
+    color: #315bea;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.portal-card h3 {
+    margin: 12px 0;
+    color: #172554;
+    font-size: 23px;
+}
+
+.portal-card p {
+    min-height: 48px;
+    margin-bottom: 23px;
+    color: #7a859a;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.portal-primary {
+    display: block;
+    padding: 14px;
+    border-radius: 8px;
+    background: #315bea;
+    color: #fff;
+    text-align: center;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.teacher-portal .portal-primary {
+    background: #172554;
+}
+
+.portal-secondary {
+    display: block;
+    margin-top: 17px;
+    color: #536078;
+    text-align: center;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* =========================================
+   7. HOME PAGE FOOTER
+========================================= */
+
+.home-footer {
+    padding: 35px 20px;
+    background: #172554;
+    color: #fff;
+    text-align: center;
+}
+
+.footer-logo {
+    color: #fff;
+    text-decoration: none;
+    font-size: 22px;
+    font-weight: 800;
+}
+
+.home-footer p {
+    margin: 10px 0 18px;
+    color: #c3cce2;
+    font-size: 13px;
+}
+
+.home-footer > span {
+    color: #9daac8;
+    font-size: 11px;
+}
+
+/* =========================================
+   8. COMMON AUTHENTICATION
+   Student Register, Student Login,
+   Teacher Register, Teacher Login
+========================================= */
+
+.auth-container {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 20px;
+    background:
+        radial-gradient(circle at 15% 20%, #dce6ff, transparent 35%),
+        linear-gradient(135deg, #f5f7ff, #e9efff);
+}
+
+.auth-card,
+.auth-box {
+    width: 100%;
+    max-width: 460px;
+    padding: 38px;
+    border: 1px solid #e8edfa;
+    border-radius: 16px;
+    background: #fff;
+    box-shadow: 0 20px 55px rgba(30, 55, 120, 0.12);
+}
+
+.auth-card h2,
+.auth-box h2 {
+    margin-bottom: 10px;
+    color: #172554;
+    text-align: center;
+    font-size: 27px;
+}
+
+.auth-card > p,
+.auth-box > p {
+    margin: 15px 0;
+    color: #7a859a;
+    text-align: center;
+    font-size: 14px;
+}
+
+.auth-card .form-group {
+    margin-bottom: 18px;
+}
+
+.auth-card label,
+.auth-box label {
+    display: block;
+    margin-bottom: 8px;
+    color: #536078;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.auth-card input,
+.auth-box input,
+.auth-box select {
+    width: 100%;
+    padding: 14px 15px;
+    border: 1px solid #dce2ef;
+    border-radius: 8px;
+    outline: none;
+    background: #fbfcff;
+    font-size: 14px;
+    transition: 0.2s;
+}
+
+.auth-card input:focus,
+.auth-box input:focus,
+.auth-box select:focus {
+    border-color: #315bea;
+    background: #fff;
+    box-shadow: 0 0 0 3px rgba(49, 91, 234, 0.1);
+}
+
+.auth-btn,
+.auth-box button {
+    width: 100%;
+    margin-top: 15px;
+    padding: 14px;
+    border: none;
+    border-radius: 8px;
+    background: linear-gradient(120deg, #315bea, #594ee5);
+    color: #fff;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.auth-btn:hover,
+.auth-box button:hover {
+    background: #2449d0;
+    transform: translateY(-2px);
+}
+
+.auth-link {
+    margin-top: 20px;
+    color: #64748b;
+    text-align: center;
+    font-size: 13px;
+}
+
+.auth-link a,
+.auth-box a {
+    color: #315bea;
+    text-decoration: none;
+    font-weight: 700;
+}
+
+.auth-link a:hover,
+.auth-box a:hover {
+    text-decoration: underline;
+}
+
+/* =========================================
+   9. STUDENT DASHBOARD
+========================================= */
+
+.student-navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 8%;
+    border-bottom: 1px solid #e8edfa;
+    background: #fff;
+}
+
+.student-navbar h2 {
+    color: #172554;
+    font-size: 22px;
+}
+
+.student-navbar h2 span {
+    color: #315bea;
+}
+
+.student-navbar a {
+    padding: 11px 20px;
+    border-radius: 7px;
+    background: #172554;
+    color: #fff;
+    text-decoration: none;
+    font-size: 13px;
+}
+
+.student-dashboard,
+.teacher-dashboard {
+    min-height: 85vh;
+    padding: 45px 8%;
+    background: #f5f7fd;
+}
+
+.student-welcome,
+.teacher-welcome {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 35px;
+    border-radius: 16px;
+    color: #fff;
+}
+
+.student-welcome {
+    background: linear-gradient(120deg, #315bea, #6654e8);
+}
+
+.dashboard-tag {
+    color: #dce5ff;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.student-welcome h1,
+.teacher-welcome h1 {
+    margin: 13px 0;
+    font-size: 30px;
+}
+
+.student-welcome p,
+.teacher-welcome p {
+    color: #e2e8ff;
+    font-size: 14px;
+}
+
+.welcome-icon,
+.teacher-welcome-icon {
+    padding: 15px;
+    border-radius: 15px;
+    background: rgba(255, 255, 255, 0.15);
+    font-size: 60px;
+}
+
+.student-summary,
+.teacher-stats,
+.attendance-summary {
+    display: grid;
+    gap: 20px;
+    margin-top: 30px;
+}
+
+.student-summary,
+.attendance-summary {
+    grid-template-columns: repeat(4, 1fr);
+}
+
+.teacher-stats {
+    grid-template-columns: repeat(3, 1fr);
+}
+
+.summary-card,
+.teacher-stat-card {
+    padding: 23px;
+    border: 1px solid #edf0f7;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 5px 18px rgba(30, 55, 120, 0.04);
+}
+
+.summary-icon,
+.teacher-stat-card > span {
+    font-size: 23px;
+}
+
+.summary-card h2,
+.teacher-stat-card h2 {
+    margin-top: 8px;
+    color: #172554;
+    font-size: 27px;
+}
+
+.summary-card p,
+.teacher-stat-card p {
+    margin-top: 15px;
+    color: #8994aa;
+    font-size: 13px;
+}
+
+.green-text {
+    color: #16a36a !important;
+}
+
+.red-text {
+    color: #e05252 !important;
+}
+
+/* Student & Teacher action sections */
+
+.student-actions,
+.teacher-management {
+    margin-top: 45px;
+}
+
+.student-actions > h2,
+.teacher-management > h2 {
+    color: #172554;
+    font-size: 23px;
+}
+
+.student-actions > p,
+.teacher-management > p {
+    margin-top: 8px;
+    color: #8994aa;
+    font-size: 13px;
+}
+
+.student-action-grid,
+.teacher-action-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+    margin-top: 23px;
+}
+
+.student-action-card,
+.teacher-action-card {
+    padding: 30px;
+    border: 1px solid #e9edf7;
+    border-radius: 13px;
+    background: #fff;
+    transition: 0.25s;
+}
+
+.student-action-card:hover,
+.teacher-action-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 30px rgba(30, 55, 120, 0.09);
+}
+
+.action-icon,
+.teacher-action-icon {
+    width: 48px;
+    height: 48px;
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+    background: #e8eeff;
+    color: #315bea;
+    font-size: 25px;
+}
+
+.purple-action {
+    background: #f0eaff;
+    color: #8559df;
+}
+
+.student-action-card h3,
+.teacher-action-card h3 {
+    margin-top: 20px;
+    color: #172554;
+}
+
+.student-action-card p,
+.teacher-action-card p {
+    margin: 12px 0 20px;
+    color: #8994aa;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.student-action-card a,
+.teacher-action-card a {
+    color: #315bea;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.student-footer {
+    padding: 20px;
+    background: #172554;
+    color: #fff;
+    text-align: center;
+    font-size: 12px;
+}
+
+/* =========================================
+   10. TEACHER DASHBOARD
+========================================= */
+
+.teacher-welcome {
+    background: linear-gradient(120deg, #172554, #315bea);
+}
+
+.teacher-stat-card {
+    padding: 24px;
+}
+
+/* =========================================
+   11. TEACHER GENERATE QR PAGE
+========================================= */
+
+#qrForm {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+#qrForm label {
+    margin-bottom: -10px;
+    color: #536078;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+#qrForm input,
+#qrForm select {
+    width: 100%;
+    padding: 14px 15px;
+    border: 1px solid #dce2ef;
+    border-radius: 8px;
+    outline: none;
+    background: #fbfcff;
+    font-size: 14px;
+}
+
+#qrForm input:focus,
+#qrForm select:focus {
+    border-color: #315bea;
+    box-shadow: 0 0 0 3px rgba(49, 91, 234, 0.1);
+}
+
+#qrForm button {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 8px;
+    background: linear-gradient(120deg, #315bea, #594ee5);
+    color: #fff;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+#qrForm button:hover {
+    background: #2449d0;
+}
+
+#qrResult {
+    margin-top: 25px;
+    padding: 18px;
+    border-radius: 10px;
+    background: #f1f5ff;
+    color: #334155;
+}
+
+#qrResult h3 {
+    margin-bottom: 12px;
+    color: #172554;
+}
+
+#qrResult p {
+    margin: 8px 0;
+    font-size: 14px;
+}
+
+/* =========================================
+   12. TEACHER ATTENDANCE LIST
+========================================= */
+
+.attendance-page {
+    max-width: 1200px;
+    margin: 40px auto;
+}
+
+.attendance-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 35px;
+}
+
+.attendance-header h1 {
+    margin-bottom: 8px;
+    color: #172554;
+    font-size: 28px;
+}
+
+.attendance-header p,
+.attendance-description {
+    color: #7a859a;
+    font-size: 14px;
+}
+
+.attendance-header a {
+    padding: 12px 20px;
+    border-radius: 8px;
+    background: #315bea;
+    color: #fff;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.attendance-content,
+.my-attendance-history {
+    padding: 30px;
+    border: 1px solid #e8edfa;
+    border-radius: 15px;
+    background: #fff;
+    box-shadow: 0 12px 35px rgba(30, 55, 120, 0.07);
+}
+
+.attendance-content h2 {
+    margin-bottom: 10px;
+    color: #172554;
+    font-size: 22px;
+}
+
+.attendance-filter {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 25px 0;
+}
+
+.attendance-filter input {
+    flex: 1;
+    min-width: 180px;
+    padding: 13px;
+    border: 1px solid #dce2ef;
+    border-radius: 8px;
+    outline: none;
+    font-size: 14px;
+}
+
+.attendance-filter input:focus {
+    border-color: #315bea;
+}
+
+.attendance-filter button {
+    padding: 13px 22px;
+    border: none;
+    border-radius: 8px;
+    background: #315bea;
+    color: #fff;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.attendance-filter .reset-btn {
+    background: #64748b;
+}
+
+.attendance-table-wrapper,
+.my-attendance-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.attendance-table,
+.my-attendance-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.attendance-table th,
+.my-attendance-table th {
+    padding: 16px;
+    background: #f1f5ff;
+    color: #334155;
+    font-size: 13px;
+}
+
+.attendance-table td,
+.my-attendance-table td {
+    padding: 16px;
+    border-bottom: 1px solid #edf0f7;
+    color: #475569;
+    font-size: 14px;
+}
+
+.attendance-table tbody tr:hover,
+.my-attendance-table tbody tr:hover {
+    background: #f8faff;
+}
+
+.status-present,
+.status-absent,
+.history-present,
+.history-absent {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.status-present,
+.history-present {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+.status-absent,
+.history-absent {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+#noAttendance {
+    padding: 25px;
+    color: #64748b;
+    text-align: center;
+}
+
+/* =========================================
+   13. STUDENT SCAN QR PAGE
+========================================= */
+
+.student-scan-header,
+.my-attendance-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 7%;
+    background: #fff;
+    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.05);
+}
+
+.student-scan-header .logo,
+.my-attendance-header .logo {
+    color: #315bea;
+    font-size: 23px;
+    font-weight: 800;
+}
+
+.student-scan-header nav,
+.my-attendance-header nav {
+    display: flex;
+    gap: 25px;
+}
+
+.student-scan-header nav a,
+.my-attendance-header nav a {
+    color: #475569;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.student-scan-section {
+    min-height: 80vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px;
+}
+
+.student-scan-card {
+    width: 100%;
+    max-width: 520px;
+    padding: 35px;
+    border: 1px solid #e8edfa;
+    border-radius: 16px;
+    background: #fff;
+    box-shadow: 0 15px 45px rgba(30, 55, 120, 0.1);
+    text-align: center;
+}
+
+.student-scan-card h2 {
+    margin-bottom: 12px;
+    color: #172554;
+    font-size: 26px;
+}
+
+.student-scan-card > p {
+    color: #7a859a;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.scanner-container {
+    max-width: 400px;
+    margin: 25px auto;
+}
+
+#reader {
+    width: 100%;
+    overflow: hidden;
+    border: 1px solid #dce2ef;
+    border-radius: 12px;
+}
+
+#scanMessage {
+    margin: 18px 0;
+    color: #315bea;
+    font-weight: 600;
+}
+
+.scan-back-btn {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 13px 22px;
+    border-radius: 8px;
+    background: #315bea;
+    color: #fff;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.scan-back-btn:hover {
+    background: #2449d0;
+}
+
+/* =========================================
+   14. STUDENT MY ATTENDANCE
+========================================= */
+
+.my-attendance-section {
+    max-width: 1200px;
+    margin: 45px auto;
+    padding: 0 20px;
+}
+
+.my-attendance-heading {
+    margin-bottom: 30px;
+}
+
+.my-attendance-heading h2 {
+    margin-bottom: 10px;
+    color: #172554;
+    font-size: 28px;
+}
+
+.my-attendance-heading p {
+    color: #7a859a;
+    font-size: 14px;
+}
+
+.attendance-summary {
+    margin-bottom: 35px;
+}
+
+.summary-card {
+    padding: 25px;
+    border: 1px solid #e8edfa;
+    border-radius: 13px;
+    background: #fff;
+    box-shadow: 0 8px 25px rgba(30, 55, 120, 0.06);
+}
+
+.summary-card h3 {
+    margin-bottom: 15px;
+    color: #64748b;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.summary-card p {
+    color: #172554;
+    font-size: 28px;
+    font-weight: 800;
+}
+
+.summary-card p.present {
+    color: #16a34a;
+}
+
+.summary-card p.absent {
+    color: #dc2626;
+}
+
+.my-attendance-history {
+    border-radius: 14px;
+    box-shadow: 0 8px 25px rgba(30, 55, 120, 0.06);
+}
+
+.my-attendance-history h3 {
+    margin-bottom: 22px;
+    color: #172554;
+    font-size: 20px;
+}
+
+/* =========================================
+   15. RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 900px) {
+
+    .home-hero {
+        grid-template-columns: 1fr;
+        gap: 45px;
+        padding: 65px 7%;
+    }
+
+    .hero-visual {
+        width: 100%;
+        max-width: 520px;
+        margin: auto;
+    }
+
+    .feature-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 850px) {
+
+    .attendance-summary {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 750px) {
+
+    .student-summary,
+    .teacher-stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .student-action-grid,
+    .teacher-action-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+
+    .home-nav {
+        flex-wrap: wrap;
+        gap: 15px;
+        padding: 15px 5%;
+    }
+
+    .nav-links {
+        order: 3;
+        width: 100%;
+        justify-content: center;
+        gap: 25px;
+    }
+
+    .nav-button {
+        padding: 10px 14px;
+        font-size: 12px;
+    }
+
+    .home-hero {
+        padding: 55px 6%;
+    }
+
+    .hero-content h1 {
+        font-size: 39px;
+    }
+
+    .hero-trust {
+        line-height: 1.8;
+    }
+
+    .preview-card {
+        padding: 18px;
+    }
+
+    .floating-note {
+        bottom: -35px;
+        left: 0;
+    }
+
+    .features-section,
+    .portals-section {
+        padding: 65px 6%;
+    }
+
+    .section-heading h2 {
+        font-size: 25px;
+    }
+
+    .feature-grid,
+    .portal-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .portal-card {
+        padding: 27px;
+    }
+
+    .attendance-page {
+        margin: 20px 12px;
+    }
+
+    .attendance-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .attendance-content {
+        padding: 18px;
+    }
+
+    .attendance-filter {
+        flex-direction: column;
+    }
+
+    .attendance-filter input,
+    .attendance-filter button {
+        width: 100%;
+    }
+}
+
+@media (max-width: 500px) {
+
+    .auth-card,
+    .auth-box {
+        padding: 27px 20px;
+    }
+
+    .auth-card h2,
+    .auth-box h2 {
+        font-size: 23px;
+    }
+
+    .student-scan-header,
+    .my-attendance-header {
+        flex-direction: column;
+        gap: 15px;
+        padding: 18px;
+    }
+
+    .student-scan-header nav,
+    .my-attendance-header nav {
+        gap: 18px;
+    }
+
+    .student-scan-card {
+        padding: 22px 15px;
+    }
+
+    .student-dashboard,
+    .teacher-dashboard {
+        padding: 25px 5%;
+    }
+
+    .student-welcome,
+    .teacher-welcome {
+        padding: 25px;
+    }
+
+    .student-welcome h1,
+    .teacher-welcome h1 {
+        font-size: 23px;
+    }
+
+    .welcome-icon,
+    .teacher-welcome-icon {
+        font-size: 38px;
+    }
+
+    .student-summary,
+    .teacher-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .summary-card {
+        padding: 16px;
+    }
+
+    .attendance-summary {
+        grid-template-columns: 1fr;
+    }
+
+    .my-attendance-section {
+        margin: 25px auto;
+        padding: 0 12px;
+    }
+
+    .my-attendance-history {
+        padding: 18px;
+    }
+}
