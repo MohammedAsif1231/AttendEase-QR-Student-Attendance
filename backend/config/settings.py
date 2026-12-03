@@ -151,12 +151,14 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 CORS_ALLOWED_ORIGINS = [
     "http://127.0.0.1:5500",
     "http://localhost:5500",
+    "https://attendease-frontend-jxzn.onrender.com",
 ]
 
 # CSRF CONFIGURATION
 CSRF_TRUSTED_ORIGINS = [
     "http://127.0.0.1:5500",
     "http://localhost:5500",
+    "https://attendease-frontend-jxzn.onrender.com",
 ]
 
 # Allow session cookies in cross-origin requests
