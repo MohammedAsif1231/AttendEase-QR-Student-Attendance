@@ -1,9 +1,13 @@
-
 // =====================================
 // DJANGO BACKEND CONFIGURATION
 // =====================================
 
-const API_URL = "http://127.0.0.1:8000/api/accounts/";
+const BACKEND_URL = window.location.hostname === "127.0.0.1" ||
+                    window.location.hostname === "localhost"
+    ? "http://127.0.0.1:8000"
+    : "https://attendease-backend-65j9.onrender.com";
+
+const API_URL = BACKEND_URL + "/api/accounts/";
 
 
 // =====================================
